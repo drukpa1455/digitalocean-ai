@@ -2,7 +2,7 @@
 
 Three ways to run inference smarter: process large jobs cheaply (Batch), route each request to the best-fit model automatically (Router), and score model quality against your own data (Evaluations).
 
-> **Auth note:** Batch and Evaluations differ in which token they use. Batch and serverless calls use your **model access key** (`DIGITAL_OCEAN_MODEL_ACCESS_KEY`). The Evaluations control-plane API uses a **DigitalOcean API token** (`DIGITALOCEAN_TOKEN`). These are not interchangeable.
+> **Auth note:** Batch endpoints accept a batch-enabled **model access key** (`DIGITAL_OCEAN_MODEL_ACCESS_KEY`) or a DigitalOcean personal access token. The examples below use a model access key. The Evaluations control-plane API requires a **DigitalOcean API token** (`DIGITALOCEAN_TOKEN`). Agent endpoint access keys are separate from both.
 
 ## Batch Inference
 
@@ -19,7 +19,7 @@ Each line of the input file is one request with a unique `custom_id`:
 ```bash
 # Request a presigned upload URL
 curl -s -X POST https://inference.do-ai.run/v1/batches/files \
-  -H "Authorization: Bearer $DIGITALOCEAN_TOKEN" \
+  -H "Authorization: Bearer $DIGITAL_OCEAN_MODEL_ACCESS_KEY" \
   -H "Content-Type: application/json" \
   -d '{"file_name": "batch_requests.jsonl"}'
 # → returns file_id + upload_url
@@ -34,7 +34,7 @@ curl -s -X PUT "<upload_url>" \
 
 ```bash
 curl -s -X POST https://inference.do-ai.run/v1/batches \
-  -H "Authorization: Bearer $DIGITALOCEAN_TOKEN" \
+  -H "Authorization: Bearer $DIGITAL_OCEAN_MODEL_ACCESS_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "file_id": "FILE_ID_FROM_STEP_1",
@@ -72,9 +72,9 @@ curl -s -X POST https://inference.do-ai.run/v1/chat/completions \
 - The matched route appears in the response header `x-model-router-selected-route`.
 - Add `-H "X-Model-Affinity: session-001"` to pin a session: the first request routes normally and later same-ID requests reuse that model (skipping routing).
 
-## Evaluations (public preview)
+## Evaluations
 
-LLM-as-a-Judge scoring of models, routers, and deployments against your own dataset (CSV or JSONL, max 1 GB / 1,000 rows). Uses the control-plane API at `api.digitalocean.com` with a DigitalOcean API token.
+Generally available LLM-as-a-Judge scoring of models, routers, and deployments against your own dataset (CSV or JSONL, max 1 GB / 1,000 rows). Uses the control-plane API at `api.digitalocean.com` with a DigitalOcean API token.
 
 ### 1. Upload a dataset
 

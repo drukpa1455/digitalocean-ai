@@ -158,7 +158,7 @@ For the full catalog (70+ models) with max tokens, capabilities, embeddings, and
 - **Dedicated inference**: [references/dedicated-inference.md](references/dedicated-inference.md) — deploy models on dedicated GPUs, Bring Your Own Model, public/private endpoints
 - **Full model catalog**: [references/models.md](references/models.md) — all models with max tokens, capabilities, caching, reasoning, embeddings
 - **Image, audio & video generation**: [references/image-and-audio.md](references/image-and-audio.md) — sync and async workflows, base64 decoding, fal models
-- **Batch, Router & Evaluations**: [references/batch-router-evals.md](references/batch-router-evals.md) — batch inference, the Inference Router (preview), and Evaluations (preview)
+- **Batch, Router & Evaluations**: [references/batch-router-evals.md](references/batch-router-evals.md) — batch inference, the Inference Router (preview), and generally available Evaluations
 - **AI agents**: [references/agents.md](references/agents.md) — persistent agents with knowledge bases (RAG)
 - **Databases**: [references/databases.md](references/databases.md) — PostgreSQL + pgvector, MongoDB, Knowledge Bases + OpenSearch, App Platform binding
 - **Spaces object storage**: [references/spaces.md](references/spaces.md) — S3-compatible storage for generated images, audio, uploads; CDN; Python and Node.js examples

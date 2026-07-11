@@ -11,7 +11,7 @@ Works with Claude Code, Cursor, Codex, and other skills-compatible agents.
 - **Image, audio & video generation** — sync (OpenAI) and async (fal, video) workflows
 - **Batch inference** — async jobs up to ~50% cheaper
 - **Inference Router** (preview) — auto-route each request by cost or latency
-- **Evaluations** (preview) — LLM-as-a-Judge scoring against your own datasets
+- **Evaluations** — generally available LLM-as-a-Judge scoring against your own datasets
 - **Agents & knowledge bases** — persistent agents with RAG
 - **Dedicated inference** — dedicated GPU endpoints, Bring Your Own Model
 - **Deploy & store** — App Platform (CD from GitHub), Managed Postgres + pgvector, MongoDB, Spaces
@@ -31,7 +31,7 @@ npx skills add ajot/digitalocean-ai
 | `references/dedicated-inference.md` | Dedicated GPU inference for high-throughput production workloads, Bring Your Own Model |
 | `references/models.md` | Full catalog of 70+ models — Anthropic, OpenAI, Meta, DeepSeek, Qwen, NVIDIA, and more |
 | `references/image-and-audio.md` | Sync and async generation workflows for images, audio, and video |
-| `references/batch-router-evals.md` | Batch inference, the Inference Router (preview), and Evaluations (preview) |
+| `references/batch-router-evals.md` | Batch inference, the Inference Router (preview), and Evaluations |
 | `references/agents.md` | Agents API with knowledge base support (RAG) |
 | `references/databases.md` | PostgreSQL + pgvector, MongoDB, Knowledge Bases + OpenSearch |
 | `references/spaces.md` | S3-compatible object storage for generated images, audio, and assets with CDN |

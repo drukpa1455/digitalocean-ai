@@ -218,7 +218,7 @@ services:
         value: ${my-db.DATABASE_URL}
 ```
 
-Setting `production: false` creates a dev database (free tier). Set to `true` for production clusters.
+Setting `production: false` creates a development database, currently billed at $7 per month. Set to `true` for production clusters. Check current [App Platform pricing](https://docs.digitalocean.com/products/app-platform/details/pricing/) before provisioning.
 
 ### Auto-injected variables
 
